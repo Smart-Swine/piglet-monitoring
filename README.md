@@ -54,10 +54,12 @@ cd piglet-monitoring
 src/
   D456_pig_recorder.py
   monitor_d456_rgb_recorder.py
+  camera_control.py
   v4l2_sequence_capture.py
 scripts/
   build_librealsense.sh
   install_recorder.sh
+  install_control_panel.sh
   uninstall_recorder.sh
   run_preview.sh
   enable_preview_autostart.sh
@@ -120,6 +122,18 @@ Do not enable both modes at the same time. To switch back:
 ./scripts/disable_preview_autostart.sh
 sudo systemctl enable --now camera.service
 ```
+
+## Camera Control Panel
+
+A small desktop app for the Pi's screen. It starts and stops recording, shows the camera status and a frame from the last saved clip, and has a live view (color and depth with crosshairs and the distance at the center) for aiming the camera. Live view pauses recording while it is open and resumes it afterwards.
+
+Install it after the recorder:
+
+```bash
+./scripts/install_control_panel.sh
+```
+
+This copies `camera_control.py` to the install directory, adds a **Camera Control** icon to the desktop and app menu, and installs a polkit rule (`/etc/polkit-1/rules.d/50-camera-service.rules`) that lets the current user start, stop and restart `camera.service` without a password. Turning autostart on or off still requires `sudo systemctl enable|disable camera.service`.
 
 ## Important Notes
 
