@@ -9,8 +9,8 @@ if [[ -z "${DISPLAY:-}" && -z "${WAYLAND_DISPLAY:-}" ]]; then
   echo "Run preview mode from a graphical desktop terminal." >&2
   exit 1
 fi
-if systemctl is-active --quiet d456-monitor.service; then
-  echo "d456-monitor.service is active. Stop it first: sudo systemctl stop d456-monitor.service" >&2
+if systemctl is-active --quiet camera.service; then
+  echo "camera.service is active. Stop it first: sudo systemctl stop camera.service" >&2
   exit 1
 fi
 cd "$INSTALL_DIR"

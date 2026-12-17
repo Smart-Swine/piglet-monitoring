@@ -54,17 +54,19 @@ cd piglet-monitoring
 src/
   D456_pig_recorder.py
   monitor_d456_rgb_recorder.py
+  camera_control.py
   v4l2_sequence_capture.py
 scripts/
   build_librealsense.sh
   install_recorder.sh
+  install_control_panel.sh
   uninstall_recorder.sh
   run_preview.sh
   enable_preview_autostart.sh
   disable_preview_autostart.sh
   smoke_test.py
 systemd/
-  d456-monitor.service.in
+  camera.service.in
 docs/
   INSTALL.md
   OPERATIONS.md
@@ -93,7 +95,7 @@ The installer creates a systemd service that starts the watchdog at boot:
 
 ```text
 Raspberry Pi boot
-  -> d456-monitor.service
+  -> camera.service
   -> monitor_d456_rgb_recorder.py
   -> D456_pig_recorder.py
 ```
@@ -101,7 +103,7 @@ Raspberry Pi boot
 The service is installed but not enabled automatically. Complete a manual recording test first, then enable it:
 
 ```bash
-sudo systemctl enable --now d456-monitor.service
+sudo systemctl enable --now camera.service
 ```
 
 This headless mode is recommended for unattended operation. It does not open a terminal or video preview.
@@ -111,15 +113,27 @@ For a visible terminal and `RealSense Depth` preview after graphical login, use 
 ```bash
 chmod +x scripts/enable_preview_autostart.sh scripts/run_preview.sh
 ./scripts/enable_preview_autostart.sh
-sudo systemctl disable --now d456-monitor.service
+sudo systemctl disable --now camera.service
 ```
 
 Do not enable both modes at the same time. To switch back:
 
 ```bash
 ./scripts/disable_preview_autostart.sh
-sudo systemctl enable --now d456-monitor.service
+sudo systemctl enable --now camera.service
 ```
+
+## Camera Control Panel
+
+A small desktop app for the Pi's screen. It starts and stops recording, shows the camera status and a frame from the last saved clip, and has a live view (color and depth with crosshairs and the distance at the center) for aiming the camera. Live view pauses recording while it is open and resumes it afterwards.
+
+Install it after the recorder:
+
+```bash
+./scripts/install_control_panel.sh
+```
+
+This copies `camera_control.py` to the install directory, adds a **Camera Control** icon to the desktop and app menu, and installs a polkit rule (`/etc/polkit-1/rules.d/50-camera-service.rules`) that lets the current user start, stop and restart `camera.service` without a password. Turning autostart on or off still requires `sudo systemctl enable|disable camera.service`.
 
 ## Important Notes
 

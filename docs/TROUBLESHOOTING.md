@@ -44,7 +44,7 @@ To use the visible preview, enable desktop mode and disable systemd mode:
 
 ```bash
 ./scripts/enable_preview_autostart.sh
-sudo systemctl disable --now d456-monitor.service
+sudo systemctl disable --now camera.service
 ```
 
 ## `Health status write failed`
@@ -84,6 +84,6 @@ The first frame, an invalid center pixel, a target that is too close, or glass, 
 ```bash
 tail -n 100 ~/python_code/D456_recorder_output.log
 tail -n 100 ~/python_code/monitor_d456_log.txt
-journalctl -u d456-monitor.service -n 100 --no-pager
+journalctl -u camera.service -n 100 --no-pager
 ```
 
