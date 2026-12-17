@@ -25,5 +25,5 @@ Terminal=true
 X-GNOME-Autostart-enabled=true
 NoDisplay=false
 EOF
-echo "Desktop preview autostart enabled. Disable systemd first: sudo systemctl disable --now d456-monitor.service"
+echo "Desktop preview autostart enabled. Disable systemd first: sudo systemctl disable --now camera.service"
 

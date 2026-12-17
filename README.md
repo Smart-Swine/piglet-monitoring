@@ -64,7 +64,7 @@ scripts/
   disable_preview_autostart.sh
   smoke_test.py
 systemd/
-  d456-monitor.service.in
+  camera.service.in
 docs/
   INSTALL.md
   OPERATIONS.md
@@ -93,7 +93,7 @@ The installer creates a systemd service that starts the watchdog at boot:
 
 ```text
 Raspberry Pi boot
-  -> d456-monitor.service
+  -> camera.service
   -> monitor_d456_rgb_recorder.py
   -> D456_pig_recorder.py
 ```
@@ -101,7 +101,7 @@ Raspberry Pi boot
 The service is installed but not enabled automatically. Complete a manual recording test first, then enable it:
 
 ```bash
-sudo systemctl enable --now d456-monitor.service
+sudo systemctl enable --now camera.service
 ```
 
 This headless mode is recommended for unattended operation. It does not open a terminal or video preview.
@@ -111,14 +111,14 @@ For a visible terminal and `RealSense Depth` preview after graphical login, use 
 ```bash
 chmod +x scripts/enable_preview_autostart.sh scripts/run_preview.sh
 ./scripts/enable_preview_autostart.sh
-sudo systemctl disable --now d456-monitor.service
+sudo systemctl disable --now camera.service
 ```
 
 Do not enable both modes at the same time. To switch back:
 
 ```bash
 ./scripts/disable_preview_autostart.sh
-sudo systemctl enable --now d456-monitor.service
+sudo systemctl enable --now camera.service
 ```
 
 ## Important Notes

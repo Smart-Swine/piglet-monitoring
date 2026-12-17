@@ -16,7 +16,7 @@ Default settings:
 
 ```text
 Raspberry Pi boot
-  -> d456-monitor.service
+  -> camera.service
   -> monitor_d456_rgb_recorder.py
   -> D456_pig_recorder.py
 ```
@@ -26,17 +26,17 @@ The project provides two mutually exclusive modes. Headless systemd mode starts 
 ## Service Control
 
 ```bash
-sudo systemctl start d456-monitor.service
-sudo systemctl stop d456-monitor.service
-sudo systemctl restart d456-monitor.service
-systemctl status d456-monitor.service --no-pager
+sudo systemctl start camera.service
+sudo systemctl stop camera.service
+sudo systemctl restart camera.service
+systemctl status camera.service --no-pager
 ```
 
 Enable or disable boot startup:
 
 ```bash
-sudo systemctl enable d456-monitor.service
-sudo systemctl disable d456-monitor.service
+sudo systemctl enable camera.service
+sudo systemctl disable camera.service
 ```
 
 ## Logs
@@ -56,7 +56,7 @@ tail -f ~/python_code/D456_recorder_output.log
 systemd journal:
 
 ```bash
-journalctl -u d456-monitor.service -f
+journalctl -u camera.service -f
 ```
 
 ## Health Status
@@ -85,7 +85,7 @@ When started by SSH or systemd without a graphical display, the recorder disable
 
 ```bash
 ./scripts/enable_preview_autostart.sh
-sudo systemctl disable --now d456-monitor.service
+sudo systemctl disable --now camera.service
 ```
 
 After the next graphical login, the terminal and `RealSense Depth` window are displayed. Press `q` in the preview window or `Ctrl+C` in the terminal to stop safely.
@@ -95,7 +95,7 @@ For an existing installation, switch modes with:
 ```bash
 cd ~/piglet-monitoring
 git pull --ff-only
-sudo systemctl disable --now d456-monitor.service
+sudo systemctl disable --now camera.service
 bash scripts/enable_preview_autostart.sh
 ```
 
@@ -112,11 +112,11 @@ D456_DATA_ROOT=/mnt/storage/farrow_data \
   python3 -u ~/python_code/D456_pig_recorder.py
 ```
 
-For background operation, edit the `D456_DATA_ROOT` environment line in `/etc/systemd/system/d456-monitor.service`, then reload and restart the service:
+For background operation, edit the `D456_DATA_ROOT` environment line in `/etc/systemd/system/camera.service`, then reload and restart the service:
 
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl restart d456-monitor.service
+sudo systemctl restart camera.service
 ```
 
 ## Update the Recorder
@@ -124,10 +124,10 @@ sudo systemctl restart d456-monitor.service
 Stop the service, pull the new repository version, rerun the installer, and start the service again:
 
 ```bash
-sudo systemctl stop d456-monitor.service
+sudo systemctl stop camera.service
 git pull --ff-only
 ./scripts/install_recorder.sh
-sudo systemctl start d456-monitor.service
+sudo systemctl start camera.service
 ```
 
 The installer does not delete existing recording data.

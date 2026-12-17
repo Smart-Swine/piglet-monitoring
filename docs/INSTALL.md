@@ -155,8 +155,8 @@ After the manual tests pass, choose one mode. Do not enable both.
 Enable and start the systemd service:
 
 ```bash
-sudo systemctl enable --now d456-monitor.service
-systemctl status d456-monitor.service --no-pager
+sudo systemctl enable --now camera.service
+systemctl status camera.service --no-pager
 ```
 
 Verify operation after a reboot:
@@ -168,8 +168,8 @@ sudo reboot
 Reconnect and run:
 
 ```bash
-systemctl is-enabled d456-monitor.service
-systemctl is-active d456-monitor.service
+systemctl is-enabled camera.service
+systemctl is-active camera.service
 tail -n 100 ~/python_code/D456_recorder_output.log
 ```
 
@@ -182,7 +182,7 @@ To open a terminal and the `RealSense Depth` preview after graphical login:
 ```bash
 chmod +x scripts/enable_preview_autostart.sh scripts/run_preview.sh
 ./scripts/enable_preview_autostart.sh
-sudo systemctl disable --now d456-monitor.service
+sudo systemctl disable --now camera.service
 ```
 
 Log out and back in, or reboot. The preview launcher refuses to start if the systemd recorder is active.

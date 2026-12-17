@@ -13,7 +13,7 @@ fi
 
 INSTALL_DIR="${D456_INSTALL_DIR:-$TARGET_HOME/python_code}"
 DATA_DIR="${D456_DATA_ROOT:-$TARGET_HOME/Pictures/farrow_data}"
-SERVICE_NAME="d456-monitor.service"
+SERVICE_NAME="camera.service"
 SERVICE_PATH="/etc/systemd/system/$SERVICE_NAME"
 
 sudo apt update
@@ -37,7 +37,7 @@ sed \
   -e "s|@GROUP@|$TARGET_GROUP|g" \
   -e "s|@INSTALL_DIR@|$INSTALL_DIR|g" \
   -e "s|@DATA_DIR@|$DATA_DIR|g" \
-  "$REPO_ROOT/systemd/d456-monitor.service.in" > "$TEMP_SERVICE"
+  "$REPO_ROOT/systemd/camera.service.in" > "$TEMP_SERVICE"
 
 sudo install -m 0644 "$TEMP_SERVICE" "$SERVICE_PATH"
 sudo systemctl daemon-reload
